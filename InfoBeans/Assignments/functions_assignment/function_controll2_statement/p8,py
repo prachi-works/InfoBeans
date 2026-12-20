@@ -1,0 +1,94 @@
+# 8. Employee Attendance and Salary Calculator
+# Intermediate
+# Concepts: Conditions, loops, functions, dictionaries
+# Requirements
+# •	Enter employee details and days present.
+# •	Calculate attendance percentage.
+# •	Calculate salary based on days worked.
+# •	Apply a bonus or deduction according to attendance rules.
+# •	Generate an employee summary.
+def employee_details():
+
+    employees = {}
+
+    n = int(input("Enter number of employees: "))
+
+    for i in range(n):
+
+        emp_id = input("\nEnter Employee ID: ")
+        name = input("Enter Employee Name: ")
+
+        total_days = int(input("Enter total working days: "))
+        present_days = int(input("Enter days present: "))
+
+        salary_per_day = float(input("Enter salary per day: "))
+
+        # Validate attendance
+        if total_days <= 0 or present_days < 0 or present_days > total_days:
+            print("Invalid attendance details!")
+            continue
+
+        # Calculate attendance percentage
+        attendance = (present_days / total_days) * 100
+
+        # Calculate basic salary
+        basic_salary = present_days * salary_per_day
+
+        # Apply bonus or deduction
+        if attendance >= 95:
+            bonus = basic_salary * 0.10
+            deduction = 0
+
+        elif attendance >= 75:
+            bonus = 0
+            deduction = 0
+
+        else:
+            bonus = 0
+            deduction = basic_salary * 0.10
+
+        # Calculate final salary
+        final_salary = basic_salary + bonus - deduction
+
+        # Store employee details
+        employees[emp_id] = {
+            'Name': name,
+            'Total Days': total_days,
+            'Present Days': present_days,
+            'Attendance': attendance,
+            'Basic Salary': basic_salary,
+            'Bonus': bonus,
+            'Deduction': deduction,
+            'Final Salary': final_salary
+        }
+
+    return employees
+
+
+def employee_summary(employees):
+
+    print("\n========== EMPLOYEE SUMMARY ==========")
+
+    for emp_id, details in employees.items():
+
+        print("\nEmployee ID:", emp_id)
+        print("Employee Name:", details['Name'])
+        print("Total Working Days:", details['Total Days'])
+        print("Days Present:", details['Present Days'])
+
+        print("Attendance Percentage:",
+              round(details['Attendance'], 2), "%")
+
+        print("Basic Salary: ₹", details['Basic Salary'])
+        print("Bonus: ₹", details['Bonus'])
+        print("Deduction: ₹", details['Deduction'])
+
+        print("Final Salary: ₹", round(details['Final Salary'], 2))
+
+        print("--------------------------------------")
+
+
+# Main program
+employees = employee_details()
+
+employee_summary(employees)
